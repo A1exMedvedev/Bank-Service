@@ -12,7 +12,7 @@ public final class OrderMapper {
         return new OrderDto(
                 order.getId(),
                 order.getCar().getBrand() + " " + order.getCar().getModel(),
-                order.getClient().fullName(),
+                order.getUser().fullName(),
                 order.getManager().fullName(),
                 order.getState().getName()
         );
@@ -22,7 +22,7 @@ public final class OrderMapper {
         return new OrderDto(
                 order.getId(),
                 order.getConfiguration().getCarModel().brand() + " " + order.getConfiguration().getCarModel().modelName(),
-                order.getClient().fullName(),
+                order.getUser().fullName(),
                 order.getManager().fullName(),
                 order.getState().getName()
         );

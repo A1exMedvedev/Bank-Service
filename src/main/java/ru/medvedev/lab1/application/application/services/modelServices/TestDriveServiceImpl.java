@@ -1,9 +1,10 @@
-package ru.medvedev.lab1.application.application.services;
+package ru.medvedev.lab1.application.application.services.modelServices;
 
 import ru.medvedev.lab1.application.abstraction.ApplicationContext;
 import ru.medvedev.lab1.application.application.mapper.TestDriveMapper;
+import ru.medvedev.lab1.application.application.services.BaseService;
 import ru.medvedev.lab1.application.contract.dto.TestDriveDto;
-import ru.medvedev.lab1.application.contract.service.TestDriveService;
+import ru.medvedev.lab1.application.contract.service.modelServices.TestDriveService;
 import ru.medvedev.lab1.domain.exeptions.EntityNotFoundException;
 import ru.medvedev.lab1.domain.model.order.TestDriveRequest;
 import ru.medvedev.lab1.domain.model.users.Client;
@@ -16,8 +17,9 @@ import java.util.List;
 import java.util.UUID;
 
 public class TestDriveServiceImpl extends BaseService implements TestDriveService {
-
-    public TestDriveServiceImpl(ApplicationContext context) { super(context); }
+    public TestDriveServiceImpl(ApplicationContext context) {
+        super(context);
+    }
 
     @Override
     public void bookTestDrive(String callerId, String carId, LocalDateTime time) {

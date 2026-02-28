@@ -10,7 +10,7 @@ public final class TestDriveMapper {
     public static TestDriveDto toDto(TestDriveRequest req) {
         return new TestDriveDto(
                 req.getId(),
-                req.getClient().fullName(),
+                req.getUser().fullName(),
                 req.getCar().getBrand() + " " + req.getCar().getModel(),
                 req.getStartTime()
         );

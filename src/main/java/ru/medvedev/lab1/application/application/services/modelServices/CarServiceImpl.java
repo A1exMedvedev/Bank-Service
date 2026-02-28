@@ -1,15 +1,13 @@
-package ru.medvedev.lab1.application.application.services;
+package ru.medvedev.lab1.application.application.services.modelServices;
 
 import ru.medvedev.lab1.application.abstraction.ApplicationContext;
 import ru.medvedev.lab1.application.application.mapper.CarMapper;
-import ru.medvedev.lab1.application.application.mapper.ComponentMapper;
 import ru.medvedev.lab1.application.application.mapper.EnumMapper;
+import ru.medvedev.lab1.application.application.services.BaseService;
 import ru.medvedev.lab1.application.contract.dto.CarDto;
-import ru.medvedev.lab1.application.contract.dto.ComponentDto;
 import ru.medvedev.lab1.application.contract.request.CarFilterRequest;
-import ru.medvedev.lab1.application.contract.service.CatalogService;
+import ru.medvedev.lab1.application.contract.service.modelServices.CarService;
 import ru.medvedev.lab1.domain.exeptions.EntityNotFoundException;
-import ru.medvedev.lab1.domain.model.catalog.Component;
 import ru.medvedev.lab1.domain.model.enums.BodyType;
 import ru.medvedev.lab1.domain.model.enums.DriveType;
 import ru.medvedev.lab1.domain.model.enums.FuelType;
@@ -22,8 +20,8 @@ import ru.medvedev.lab1.domain.model.vehicle.Car;
 
 import java.util.List;
 
-public class CatalogServiceImpl extends BaseService implements CatalogService {
-    public CatalogServiceImpl(ApplicationContext context) {
+public class CarServiceImpl extends BaseService implements CarService {
+    public CarServiceImpl(ApplicationContext context) {
         super(context);
     }
 
@@ -41,27 +39,22 @@ public class CatalogServiceImpl extends BaseService implements CatalogService {
     }
 
     @Override
+    public void createCar(String callerId, CarDto dto) {
+        requireAnyRole(callerId, WarehouseAdministrator.class, SystemAdministrator.class);
+
+        Car car = new Car(dto.id(), dto.brand(), dto.model(), dto.price(), EnumMapper.parse(BodyType.class,
+                dto.bodyType()), EnumMapper.parse(FuelType.class, dto.fuelType()), dto.powerHp(),
+                dto.engineVolumeLiters(), EnumMapper.parse(TransmissionType.class, dto.transmission()),
+                EnumMapper.parse(DriveType.class, dto.driveType()), dto.color());
+        context.cars().save(car);
+    }
+
+    @Override
     public CarDto getCar(String callerId, String carId) {
         requireAnyRole(callerId, Client.class, ShowroomManager.class, WarehouseAdministrator.class,
                 SystemAdministrator.class);
 
         Car car = context.cars().findById(carId).orElseThrow(() -> new EntityNotFoundException("Авто не найдено"));
         return CarMapper.toDto(car);
-    }
-
-    @Override
-    public List<ComponentDto> browseComponents(String callerId) {
-        requireAnyRole(callerId, WarehouseAdministrator.class, SystemAdministrator.class);
-
-        return context.components().findAll().stream().map(ComponentMapper::toDto).toList();
-    }
-
-    @Override
-    public ComponentDto getComponent(String callerId, String componentId) {
-        requireAnyRole(callerId, WarehouseAdministrator.class, SystemAdministrator.class);
-
-        Component component =
-                context.components().findById(componentId).orElseThrow(() -> new EntityNotFoundException("Узел не " + "найден"));
-        return ComponentMapper.toDto(component);
     }
 }

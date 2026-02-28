@@ -3,7 +3,7 @@ package ru.medvedev.tests.lab1;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ru.medvedev.lab1.application.abstraction.ApplicationContext;
-import ru.medvedev.lab1.application.application.services.TestDriveServiceImpl;
+import ru.medvedev.lab1.application.application.services.modelServices.TestDriveServiceImpl;
 import ru.medvedev.lab1.application.contract.dto.TestDriveDto;
 import ru.medvedev.lab1.domain.exeptions.AccessDeniedException;
 import ru.medvedev.lab1.domain.exeptions.DomainValidationException;
@@ -38,7 +38,20 @@ public class TestDriveServiceImplTest {
 
         context.users().save(new Client(CLIENT_ID, "Клиент"));
         context.users().save(new ShowroomManager(MANAGER_ID, "Менеджер"));
-        context.cars().save(new Car(CAR_ID, "BMW", "X5", BigDecimal.ZERO, BodyType.SEDAN, FuelType.PETROL, 100, 1.0, TransmissionType.AUTOMATIC, DriveType.AWD, "Black"));
+
+        context.cars().save(new Car(
+                CAR_ID,
+                "BMW",
+                "X5",
+                BigDecimal.ZERO,
+                BodyType.SEDAN,
+                FuelType.PETROL,
+                100,
+                3.0,
+                TransmissionType.AUTOMATIC,
+                DriveType.AWD,
+                "Black"
+        ));
     }
 
     @Test

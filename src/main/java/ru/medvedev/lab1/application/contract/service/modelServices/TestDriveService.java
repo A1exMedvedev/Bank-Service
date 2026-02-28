@@ -1,4 +1,4 @@
-package ru.medvedev.lab1.application.contract.service;
+package ru.medvedev.lab1.application.contract.service.modelServices;
 
 import ru.medvedev.lab1.application.contract.dto.TestDriveDto;
 
