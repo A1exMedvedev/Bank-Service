@@ -1,3 +1,8 @@
 rootProject.name = "A1exMedvedev"
 
 include("lab-1")
+
+include("lab-2:domain")
+include("lab-2:data-access")
+include("lab-2:services")
+include("lab-2:app")
