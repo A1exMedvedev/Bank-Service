@@ -8,11 +8,11 @@ import org.hibernate.Transaction;
 import ru.medvedev.lab2.application.abstraction.TransactionManager;
 import ru.medvedev.lab2.infrastructure.hibernate.SessionHolder;
 
-public class HibernateTransactionManager implements TransactionManager {
+public class TransactionManagerImpl implements TransactionManager {
     private final SessionFactory sessionFactory;
     private final SessionHolder sessionHolder;
 
-    public HibernateTransactionManager(SessionFactory sessionFactory, SessionHolder sessionHolder) {
+    public TransactionManagerImpl(SessionFactory sessionFactory, SessionHolder sessionHolder) {
         this.sessionFactory = sessionFactory;
         this.sessionHolder = sessionHolder;
     }

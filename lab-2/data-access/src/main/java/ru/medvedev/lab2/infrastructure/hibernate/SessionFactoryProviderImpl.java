@@ -11,10 +11,10 @@ import ru.medvedev.lab2.domain.model.accounts.AccountOperation;
 import ru.medvedev.lab2.domain.model.users.User;
 import ru.medvedev.lab2.infrastructure.config.DbConfig;
 
-public class HibernateSessionFactoryProvider {
+public class SessionFactoryProviderImpl {
     private final SessionFactory sessionFactory;
 
-    public HibernateSessionFactoryProvider(DbConfig dbConfig) {
+    public SessionFactoryProviderImpl(DbConfig dbConfig) {
         Properties hibernateSettings = dbConfig.hibernateSettings();
         StandardServiceRegistry serviceRegistry =
                 new StandardServiceRegistryBuilder().applySettings(hibernateSettings).build();

@@ -8,10 +8,10 @@ import ru.medvedev.lab2.application.abstraction.repository.AccountRepository;
 import ru.medvedev.lab2.domain.model.accounts.Account;
 import ru.medvedev.lab2.infrastructure.hibernate.SessionHolder;
 
-public class HibernateAccountRepository implements AccountRepository {
+public class AccountRepositoryImpl implements AccountRepository {
     private final SessionHolder sessionHolder;
 
-    public HibernateAccountRepository(SessionHolder sessionHolder) {
+    public AccountRepositoryImpl(SessionHolder sessionHolder) {
         this.sessionHolder = sessionHolder;
     }
 

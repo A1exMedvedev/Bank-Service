@@ -8,10 +8,10 @@ import ru.medvedev.lab2.application.abstraction.repository.UserRepository;
 import ru.medvedev.lab2.domain.model.users.User;
 import ru.medvedev.lab2.infrastructure.hibernate.SessionHolder;
 
-public class HibernateUserRepository implements UserRepository {
+public class UserRepositoryImpl implements UserRepository {
     private final SessionHolder sessionHolder;
 
-    public HibernateUserRepository(SessionHolder sessionHolder) {
+    public UserRepositoryImpl(SessionHolder sessionHolder) {
         this.sessionHolder = sessionHolder;
     }
 

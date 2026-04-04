@@ -11,6 +11,7 @@ import ru.medvedev.lab2.application.abstraction.ApplicationContext;
 import ru.medvedev.lab2.application.contract.dto.AccountDto;
 import ru.medvedev.lab2.application.contract.dto.AccountOperationDto;
 import ru.medvedev.lab2.application.contract.service.AccountService;
+import ru.medvedev.lab2.domain.exeptions.EntityConflictException;
 import ru.medvedev.lab2.domain.exeptions.EntityNotFoundException;
 import ru.medvedev.lab2.domain.exeptions.InsufficientBalanceException;
 import ru.medvedev.lab2.domain.model.accounts.Account;
@@ -29,7 +30,7 @@ public class AccountServiceImpl extends BaseService implements AccountService {
             User owner = context.users().findById(ownerUserId).orElseThrow(() -> new EntityNotFoundException(
                     "Владелец не найден: " + ownerUserId));
             if (context.accounts().findById(accountId).isPresent()) {
-                throw new IllegalArgumentException("Счёт с id=" + accountId + " уже существует");
+                throw new EntityConflictException("Счёт с id=" + accountId + " уже существует");
             }
             Account account = new Account(accountId, scale2(BigDecimal.ZERO), owner);
             context.accounts().save(account);

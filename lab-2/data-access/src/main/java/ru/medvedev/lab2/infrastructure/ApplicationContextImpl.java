@@ -5,29 +5,29 @@ import ru.medvedev.lab2.application.abstraction.TransactionManager;
 import ru.medvedev.lab2.application.abstraction.repository.AccountRepository;
 import ru.medvedev.lab2.application.abstraction.repository.UserRepository;
 import ru.medvedev.lab2.infrastructure.config.DbConfig;
-import ru.medvedev.lab2.infrastructure.hibernate.HibernateSessionFactoryProvider;
+import ru.medvedev.lab2.infrastructure.hibernate.SessionFactoryProviderImpl;
 import ru.medvedev.lab2.infrastructure.hibernate.SessionHolder;
-import ru.medvedev.lab2.infrastructure.repository.HibernateAccountRepository;
-import ru.medvedev.lab2.infrastructure.repository.HibernateUserRepository;
-import ru.medvedev.lab2.infrastructure.transaction.HibernateTransactionManager;
+import ru.medvedev.lab2.infrastructure.repository.AccountRepositoryImpl;
+import ru.medvedev.lab2.infrastructure.repository.UserRepositoryImpl;
+import ru.medvedev.lab2.infrastructure.transaction.TransactionManagerImpl;
 
-public class HibernateApplicationContext implements ApplicationContext, AutoCloseable {
-    private final HibernateSessionFactoryProvider provider;
+public class ApplicationContextImpl implements ApplicationContext, AutoCloseable {
+    private final SessionFactoryProviderImpl provider;
     private final SessionHolder sessionHolder;
     private final TransactionManager transactionManager;
     private final UserRepository userRepository;
     private final AccountRepository accountRepository;
 
-    public HibernateApplicationContext() {
+    public ApplicationContextImpl() {
         this(DbConfig.loadFromResource("db/hibernate.properties"));
     }
 
-    public HibernateApplicationContext(DbConfig dbConfig) {
-        this.provider = new HibernateSessionFactoryProvider(dbConfig);
+    public ApplicationContextImpl(DbConfig dbConfig) {
+        this.provider = new SessionFactoryProviderImpl(dbConfig);
         this.sessionHolder = new SessionHolder();
-        this.transactionManager = new HibernateTransactionManager(provider.sessionFactory(), sessionHolder);
-        this.userRepository = new HibernateUserRepository(sessionHolder);
-        this.accountRepository = new HibernateAccountRepository(sessionHolder);
+        this.transactionManager = new TransactionManagerImpl(provider.sessionFactory(), sessionHolder);
+        this.userRepository = new UserRepositoryImpl(sessionHolder);
+        this.accountRepository = new AccountRepositoryImpl(sessionHolder);
     }
 
     @Override
