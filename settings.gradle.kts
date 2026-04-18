@@ -6,3 +6,8 @@ include("lab-2:domain")
 include("lab-2:data-access")
 include("lab-2:services")
 include("lab-2:app")
+
+include("lab-3:domain")
+include("lab-3:services")
+include("lab-3:data-access")
+include("lab-3:app")
