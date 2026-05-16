@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lab4-postgres
+    environment:
+      POSTGRES_DB:       lab4
+      POSTGRES_USER:     lab4
+      POSTGRES_PASSWORD: lab4
+    ports:
+      - "5433:5432"
+    volumes:
+      - lab4-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab4 -d lab4"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  lab4-pgdata:
+    driver: local
