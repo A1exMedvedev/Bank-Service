@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: bank-service
+  datasource:
+    url: jdbc:postgresql://localhost:5433/lab5
+    username: lab5
+    password: lab5
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        transaction:
+          coordinator_class: jdbc
+          jta:
+            platform: org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: bank-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: ru.medvedev.lab5.kafka.dto.RateEvent
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+
+app:
+  jwt:
+    expiration-seconds: 1800
+  rates:
+    max-age-ms: 30000
+    reply-timeout-ms: 5000
+
+jwt-secret: change-me-please-this-is-very-secret-key-32-bytes-min
+
+server:
+  port: 8080
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
